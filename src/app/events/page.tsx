@@ -17,17 +17,27 @@ export const metadata: Metadata = {
 };
 
 const featuredEvent = {
-  title: 'Kids Night Fun Night Club',
-  date: 'July 10, 2026',
-  time: '5:00 PM - 9:00 PM',
+  title: 'Crossover Night 2026 → 2027',
+  date: 'December 31, 2026',
+  time: '9:00 PM - 12:30 AM',
   location: '7519 Mentor Ave Ste A106, Mentor, OH 44060',
-  description: 'Kids Night is a safe, fun, and purpose-filled evening for ages 10 and up! Kids will enjoy games, dinner, a movie, and worship while parents get a well-deserved break. Spots are limited, so register today!',
-  image: '/images/events/kids-night-2026-07-10.jpg',
-  href: '/events/kids-night',
-  price: '$50 gift',
+  description: 'Cross into the new year in the presence of God: worship, the Word, prophecy and prayer with Prophet Joshua Matthews. Free, but only 100 tickets. Get yours and show it at the door.',
+  image: '/images/events/crossover-2026-12-31.jpg',
+  href: '/events/crossover',
+  price: 'Free · 100 tickets',
 };
 
 const upcomingEvents = [
+  {
+    id: 0,
+    title: 'Crossover Night 2026 → 2027',
+    date: 'Dec 31, 2026',
+    time: '9:00 PM - 12:30 AM',
+    location: '7519 Mentor Ave Ste A106, Mentor, OH 44060',
+    type: 'In-Person',
+    description: 'New Year\'s Eve worship, Word, prophecy and prayer. Free, 100 tickets only, show your ticket at the door.',
+    href: '/events/crossover',
+  },
   {
     id: 1,
     title: 'Kids Night Fun Night Club',
