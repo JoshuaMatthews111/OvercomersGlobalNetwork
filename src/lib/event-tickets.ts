@@ -19,11 +19,11 @@ export const CROSSOVER = {
   href: '/events/crossover',
 };
 
-export type TicketCount = { taken: number; cap: number; checked_in: number };
+export type TicketCount = { taken: number; cap: number; checked_in: number; checked_in_2: number };
 export type Ticket = { code: string; ticket_no: number; name: string; already?: boolean };
-export type TicketDetail = Ticket & { event_slug: string; title: string; checked_in_at: string | null; cap: number };
-export type CheckIn = { status: 'ok' | 'already' | 'not_found' | 'bad_pin'; ticket_no?: number; name?: string; checked_in_at?: string };
-export type TicketRow = { ticket_no: number; name: string; email: string; phone: string | null; code: string; checked_in_at: string | null };
+export type TicketDetail = Ticket & { event_slug: string; title: string; checked_in_at: string | null; checked_in_night2_at: string | null; cap: number };
+export type CheckIn = { status: 'ok' | 'already' | 'not_found' | 'bad_pin'; ticket_no?: number; name?: string; checked_in_at?: string; night?: number };
+export type TicketRow = { ticket_no: number; name: string; email: string; phone: string | null; code: string; checked_in_at: string | null; checked_in_night2_at: string | null };
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
@@ -36,7 +36,9 @@ export const claimTicket = (slug: string, name: string, email: string, phone: st
   rpc<Ticket | { error: string }>('claim_event_ticket', { p_slug: slug, p_name: name, p_email: email, p_phone: phone });
 export const getTicket = (code: string) => rpc<TicketDetail | null>('get_event_ticket', { p_code: code });
 export const findTicket = (slug: string, email: string) => rpc<Ticket | null>('find_event_ticket', { p_slug: slug, p_email: email });
-export const checkInTicket = (code: string, pin: string) => rpc<CheckIn>('check_in_event_ticket', { p_code: code, p_pin: pin });
+export const checkInTicket = (code: string, pin: string, night: 1 | 2) => rpc<CheckIn>('check_in_event_ticket', { p_code: code, p_pin: pin, p_night: night });
+/** Night 1 is Tue Dec 30; night 2 is Wed Dec 31. Before Dec 31 the door defaults to night 1. */
+export const defaultNight = (): 1 | 2 => { const d = new Date(); return d.getMonth() === 11 && d.getDate() >= 31 ? 2 : 1; };
 export const listTickets = (slug: string, pin: string) => rpc<TicketRow[] | { error: string }>('list_event_tickets', { p_slug: slug, p_pin: pin });
 
 /** The QR on a ticket opens the door page with the code filled in. */

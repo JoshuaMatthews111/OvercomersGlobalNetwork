@@ -92,11 +92,12 @@ function TicketInner() {
                 <p className="text-xl font-bold mb-5">{ticket.name}</p>
                 {qr ? <img src={qr} alt={`Ticket QR ${ticket.code}`} className="mx-auto w-60 h-60 rounded-xl border border-gray-200" /> : null}
                 <p className="mt-3 font-mono text-lg tracking-widest">{ticket.code}</p>
-                {ticket.checked_in_at ? (
-                  <p className="mt-3 inline-block rounded-full bg-green-100 px-4 py-1 text-sm font-semibold text-green-800">Checked in</p>
-                ) : (
-                  <p className="mt-3 text-sm text-gray-600">Show this at the door. Save it to your phone now so you have it without signal.</p>
-                )}
+                {ticket.checked_in_at || ticket.checked_in_night2_at ? (
+                  <p className="mt-3 inline-block rounded-full bg-green-100 px-4 py-1 text-sm font-semibold text-green-800">{ticket.checked_in_at ? 'Night 1 ✓ ' : ''}{ticket.checked_in_night2_at ? 'Night 2 ✓' : ''}</p>
+                ) : null}
+                {!(ticket.checked_in_at && ticket.checked_in_night2_at) ? (
+                  <p className="mt-3 text-sm text-gray-600">Show this at the door each night. One ticket covers both nights. Save it to your phone now so you have it without signal.</p>
+                ) : null}
                 <button type="button" onClick={saveToPhone} disabled={!qr || saving} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gray-950 px-6 py-3 font-semibold text-white disabled:opacity-50">
                   {typeof navigator !== 'undefined' && 'share' in navigator ? <Share2 className="h-5 w-5" /> : <Download className="h-5 w-5" />}
                   {saving ? 'Making your ticket…' : 'Save ticket to my phone'}
