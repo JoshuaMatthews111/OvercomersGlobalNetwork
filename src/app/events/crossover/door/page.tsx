@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -53,7 +54,7 @@ function DoorInner() {
   return (
     <main className="min-h-screen bg-gray-950 text-white p-5">
       <div className="max-w-md mx-auto">
-        <h1 className="text-xl font-bold mb-1">Door · {CROSSOVER.title}</h1>
+        <div className="flex items-center gap-3 mb-1"><Image src="/images/ogn-logo-transparent.png" alt="Overcomers Global Network" width={48} height={48} /><h1 className="text-xl font-bold">Door · {CROSSOVER.title}</h1></div>
         <p className="text-sm text-gray-400 mb-5">{count ? `${count.checked_in} checked in · ${count.taken} tickets out of ${count.cap}` : '…'}</p>
 
         {!pin ? (

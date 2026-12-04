@@ -10,9 +10,9 @@ const supabase = createClient(url, anon, { auth: { persistSession: false } });
 
 export const CROSSOVER = {
   slug: 'crossover-2026',
-  title: 'Crossover Night 2026 → 2027',
-  date: 'Wednesday, December 31, 2026',
-  time: '9:00 PM – 12:30 AM',
+  title: 'Crossover Service 2026 → 2027',
+  date: 'Tue Dec 30 @ 7:00 PM · Wed Dec 31 @ 8:00 PM, 2026',
+  time: 'Two nights · Entering into the Years of Abundance',
   location: '7519 Mentor Ave, Suite A106, Mentor, OH 44060',
   cap: 100,
   image: '/images/events/crossover-2026-12-31.jpg',

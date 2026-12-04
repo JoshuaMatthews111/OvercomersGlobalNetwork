@@ -69,10 +69,10 @@ export default function CrossoverPage() {
               <Image src={CROSSOVER.image} alt={CROSSOVER.title} fill priority sizes="(min-width: 1024px) 44vw, 92vw" className="object-contain" />
             </div>
             <div>
-              <p className="text-amber-300 font-semibold uppercase tracking-widest text-sm mb-3">New Year&apos;s Eve · Free event</p>
-              <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-5">Crossover Night 2026 → 2027</h1>
+              <p className="text-amber-300 font-semibold uppercase tracking-widest text-sm mb-3">Crossover Service · Dec 30 &amp; 31 · Free event</p>
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-5">Crossover Service 2026 → 2027</h1>
               <p className="text-lg md:text-xl text-gray-200 leading-relaxed mb-8">
-                Cross into the new year in the presence of God. A night of worship, the Word, prophecy and prayer with Prophet Joshua Matthews and the Overcomers family. Seats are limited to 100 — get your free ticket and show it at the door.
+                Entering into the Years of Abundance. Theme: Entering into the Days of Plenty. Two nights of worship, the Word and prophecy with Prophet Joshua Matthews and the Overcomers family. Seats are limited to 100 — get your free ticket and show it at the door both nights.
               </p>
               <div className="grid sm:grid-cols-2 gap-4 mb-8">
                 <Detail icon={<Calendar className="h-5 w-5" />} label="Date" value={CROSSOVER.date} />
@@ -125,10 +125,10 @@ export default function CrossoverPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto grid md:grid-cols-4 gap-4">
             {[
-              ['9:00 PM', 'Doors open · Worship'],
-              ['10:00 PM', 'The Word'],
-              ['11:00 PM', 'Prophecy & Prayer'],
-              ['12:00 AM', 'Crossover · Celebration'],
+              ['Tue Dec 30', 'Night one · 7:00 PM'],
+              ['Wed Dec 31', 'Night two · 8:00 PM'],
+              ['Theme', 'Entering into the Days of Plenty'],
+              ['12:00 AM', 'Crossover into 2027'],
             ].map(([time, label]) => (
               <div key={label} className="rounded-2xl border border-gray-100 bg-gray-50 p-5">
                 <p className="text-amber-600 font-bold">{time}</p>

@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 };
 
 const featuredEvent = {
-  title: 'Crossover Night 2026 → 2027',
-  date: 'December 31, 2026',
-  time: '9:00 PM - 12:30 AM',
+  title: 'Crossover Service 2026 → 2027',
+  date: 'December 30 & 31, 2026',
+  time: 'Tue 7:00 PM · Wed 8:00 PM',
   location: '7519 Mentor Ave Ste A106, Mentor, OH 44060',
-  description: 'Cross into the new year in the presence of God: worship, the Word, prophecy and prayer with Prophet Joshua Matthews. Free, but only 100 tickets. Get yours and show it at the door.',
+  description: 'Entering into the Years of Abundance. Two nights of worship, the Word and prophecy with Prophet Joshua Matthews. Free, but only 100 tickets. Get yours and show it at the door.',
   image: '/images/events/crossover-2026-12-31.jpg',
   href: '/events/crossover',
   price: 'Free · 100 tickets',
@@ -30,12 +30,12 @@ const featuredEvent = {
 const upcomingEvents = [
   {
     id: 0,
-    title: 'Crossover Night 2026 → 2027',
-    date: 'Dec 31, 2026',
-    time: '9:00 PM - 12:30 AM',
+    title: 'Crossover Service 2026 → 2027',
+    date: 'Dec 30–31, 2026',
+    time: 'Tue 7:00 PM · Wed 8:00 PM',
     location: '7519 Mentor Ave Ste A106, Mentor, OH 44060',
     type: 'In-Person',
-    description: 'New Year\'s Eve worship, Word, prophecy and prayer. Free, 100 tickets only, show your ticket at the door.',
+    description: 'Two-night Crossover Service: Entering into the Years of Abundance. Free, 100 tickets only, show your ticket at the door.',
     href: '/events/crossover',
   },
   {
