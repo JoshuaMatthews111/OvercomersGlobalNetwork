@@ -42,6 +42,9 @@ function TicketInner() {
       g.fillStyle = '#d97706'; g.font = '900 120px Helvetica, Arial, sans-serif'; g.fillText(`#${String(ticket.ticket_no).padStart(3, '0')}`, W / 2, 305);
       g.fillStyle = '#0a0a0a'; g.font = 'bold 44px Helvetica, Arial, sans-serif'; g.fillText(ticket.name, W / 2, 450);
       g.drawImage(qrImg, (W - 520) / 2, 530, 520, 520);
+      // The OGN seal sits in the middle of the QR (error level H leaves room for it).
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(W / 2, 790, 62, 0, Math.PI * 2); g.fill();
+      g.drawImage(logo, W / 2 - 50, 740, 100, 100);
       g.font = '36px Menlo, Courier, monospace'; g.fillText(ticket.code, W / 2, 1075);
       g.fillStyle = '#374151'; g.font = '30px Helvetica, Arial, sans-serif';
       g.fillText(CROSSOVER.date, W / 2, 1160);
@@ -61,7 +64,7 @@ function TicketInner() {
   useEffect(() => {
     if (!code) { setTicket(null); return; }
     getTicket(code).then(setTicket).catch(() => setTicket(null));
-    QRCode.toDataURL(ticketQrUrl(code), { width: 480, margin: 1, color: { dark: '#0a0a0a', light: '#ffffff' } }).then(setQr).catch(() => undefined);
+    QRCode.toDataURL(ticketQrUrl(code), { width: 480, margin: 1, errorCorrectionLevel: 'H', color: { dark: '#0a0a0a', light: '#ffffff' } }).then(setQr).catch(() => undefined);
   }, [code]);
 
   return (
@@ -90,7 +93,14 @@ function TicketInner() {
                 <p className="text-sm font-semibold uppercase text-gray-500">Ticket</p>
                 <p className="text-5xl font-black text-amber-600 mb-1">#{String(ticket.ticket_no).padStart(3, '0')}<span className="text-xl text-gray-400"> / {ticket.cap}</span></p>
                 <p className="text-xl font-bold mb-5">{ticket.name}</p>
-                {qr ? <img src={qr} alt={`Ticket QR ${ticket.code}`} className="mx-auto w-60 h-60 rounded-xl border border-gray-200" /> : null}
+                {qr ? (
+                  <div className="relative mx-auto w-60 h-60">
+                    <img src={qr} alt={`Ticket QR ${ticket.code}`} className="w-60 h-60 rounded-xl border border-gray-200" />
+                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-white">
+                      <Image src="/images/ogn-logo-transparent.png" alt="" width={46} height={46} />
+                    </span>
+                  </div>
+                ) : null}
                 <p className="mt-3 font-mono text-lg tracking-widest">{ticket.code}</p>
                 {ticket.checked_in_at || ticket.checked_in_night2_at ? (
                   <p className="mt-3 inline-block rounded-full bg-green-100 px-4 py-1 text-sm font-semibold text-green-800">{ticket.checked_in_at ? 'Night 1 ✓ ' : ''}{ticket.checked_in_night2_at ? 'Night 2 ✓' : ''}</p>
