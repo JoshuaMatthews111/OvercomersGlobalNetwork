@@ -92,9 +92,9 @@ function DoorInner() {
             </div>
             {showList && rows ? (
               <table className="mt-5 w-full text-sm">
-                <thead><tr className="text-left text-gray-400"><th className="py-1">#</th><th>Name</th><th>Phone</th><th>N1</th><th>N2</th></tr></thead>
+                <thead><tr className="text-left text-gray-400"><th className="py-1">#</th><th>Name</th><th>From</th><th>Party</th><th>N1</th><th>N2</th></tr></thead>
                 <tbody>{rows.map((r) => (
-                  <tr key={r.code} className="border-t border-gray-800"><td className="py-1">{r.ticket_no}</td><td>{r.name}<div className="text-xs text-gray-500">{r.email}</div></td><td>{r.phone || ''}</td><td>{r.checked_in_at ? '✓' : ''}</td><td>{r.checked_in_night2_at ? '✓' : ''}</td></tr>
+                  <tr key={r.code} className="border-t border-gray-800"><td className="py-1">{r.ticket_no}</td><td>{r.name}<div className="text-xs text-gray-500">{r.email}</div></td><td>{r.city || ''}</td><td>{(r.adults ?? 1)}A{r.children ? ` ${r.children}C` : ''}</td><td>{r.checked_in_at ? '✓' : ''}</td><td>{r.checked_in_night2_at ? '✓' : ''}</td></tr>
                 ))}</tbody>
               </table>
             ) : null}

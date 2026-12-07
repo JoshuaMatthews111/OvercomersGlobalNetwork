@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import QRCode from 'qrcode';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { CROSSOVER, getTicket, ticketQrUrl, type TicketDetail } from '@/lib/event-tickets';
+import { CROSSOVER, getTicket, partyLabel, ticketQrUrl, type TicketDetail } from '@/lib/event-tickets';
 import { Calendar, Clock, Download, MapPin, Share2 } from 'lucide-react';
 
 export default function TicketPage() {
@@ -41,6 +41,7 @@ function TicketInner() {
       g.fillStyle = '#6b7280'; g.font = 'bold 28px Helvetica, Arial, sans-serif'; g.fillText('TICKET', W / 2, 270);
       g.fillStyle = '#d97706'; g.font = '900 120px Helvetica, Arial, sans-serif'; g.fillText(`#${String(ticket.ticket_no).padStart(3, '0')}`, W / 2, 305);
       g.fillStyle = '#0a0a0a'; g.font = 'bold 44px Helvetica, Arial, sans-serif'; g.fillText(ticket.name, W / 2, 450);
+      g.fillStyle = '#6b6b6b'; g.font = '26px Helvetica, Arial, sans-serif'; g.fillText(partyLabel(ticket) + (ticket.city ? ` · from ${ticket.city}` : ''), W / 2, 492);
       g.drawImage(qrImg, (W - 520) / 2, 530, 520, 520);
       // The OGN seal sits in the middle of the QR (error level H leaves room for it).
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(W / 2, 790, 62, 0, Math.PI * 2); g.fill();
@@ -92,7 +93,8 @@ function TicketInner() {
               <div className="p-6 text-center">
                 <p className="text-sm font-semibold uppercase text-gray-500">Ticket</p>
                 <p className="text-5xl font-black text-amber-600 mb-1">#{String(ticket.ticket_no).padStart(3, '0')}<span className="text-xl text-gray-400"> / {ticket.cap}</span></p>
-                <p className="text-xl font-bold mb-5">{ticket.name}</p>
+                <p className="text-xl font-bold">{ticket.name}</p>
+                <p className="text-sm text-gray-500 mb-5">{partyLabel(ticket)}{ticket.city ? ` · from ${ticket.city}` : ''}</p>
                 {qr ? (
                   <div className="relative mx-auto w-60 h-60">
                     <img src={qr} alt={`Ticket QR ${ticket.code}`} className="w-60 h-60 rounded-xl border border-gray-200" />

@@ -12,7 +12,7 @@ const fieldClass = 'w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-gr
 
 export default function CrossoverPage() {
   const [count, setCount] = useState<TicketCount | null>(null);
-  const [form, setForm] = useState({ name: '', email: '', phone: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', city: '', adults: 1, children: 0 });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [lostEmail, setLostEmail] = useState('');
@@ -33,7 +33,7 @@ export default function CrossoverPage() {
     e.preventDefault();
     setBusy(true); setError('');
     try {
-      const answer = await claimTicket(CROSSOVER.slug, form.name.trim(), form.email.trim(), form.phone.trim());
+      const answer = await claimTicket(CROSSOVER.slug, form.name.trim(), form.email.trim(), form.phone.trim(), { city: form.city.trim(), adults: form.adults, children: form.children });
       if ('error' in answer) {
         setError(answer.error === 'sold_out' ? 'All 100 tickets are gone. Thank you for the interest — join us online in the OGN app.'
           : answer.error === 'email' ? 'Please enter a working email address.'
@@ -100,6 +100,21 @@ export default function CrossoverPage() {
                     <div className="grid sm:grid-cols-2 gap-4">
                       <input name="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required type="email" placeholder="Email" className={fieldClass} />
                       <input name="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} type="tel" placeholder="Phone (optional)" className={fieldClass} />
+                    </div>
+                    <input name="city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required placeholder="City you are coming from (e.g. Mentor, OH)" className={fieldClass} />
+                    <div className="grid grid-cols-2 gap-4">
+                      <label className="block">
+                        <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">Adults</span>
+                        <select name="adults" value={form.adults} onChange={(e) => setForm({ ...form, adults: Number(e.target.value) })} className={fieldClass}>
+                          {[1,2,3,4,5,6,7,8,9,10].map((n) => <option key={n} value={n}>{n}</option>)}
+                        </select>
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">Children</span>
+                        <select name="children" value={form.children} onChange={(e) => setForm({ ...form, children: Number(e.target.value) })} className={fieldClass}>
+                          {[0,1,2,3,4,5,6,7,8,9,10].map((n) => <option key={n} value={n}>{n}</option>)}
+                        </select>
+                      </label>
                     </div>
                     {error && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</div>}
                     <button type="submit" disabled={busy} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gray-950 px-6 py-4 font-semibold text-white transition hover:bg-gray-800 disabled:opacity-60">

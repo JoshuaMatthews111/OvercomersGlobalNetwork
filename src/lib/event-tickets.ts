@@ -20,10 +20,10 @@ export const CROSSOVER = {
 };
 
 export type TicketCount = { taken: number; cap: number; checked_in: number; checked_in_2: number };
-export type Ticket = { code: string; ticket_no: number; name: string; already?: boolean };
-export type TicketDetail = Ticket & { event_slug: string; title: string; checked_in_at: string | null; checked_in_night2_at: string | null; cap: number };
+export type Ticket = { code: string; ticket_no: number; name: string; city?: string | null; adults?: number; children?: number; already?: boolean };
+export type TicketDetail = Ticket & { event_slug: string; title: string; city?: string | null; adults?: number; children?: number; checked_in_at: string | null; checked_in_night2_at: string | null; cap: number };
 export type CheckIn = { status: 'ok' | 'already' | 'not_found' | 'bad_pin'; ticket_no?: number; name?: string; checked_in_at?: string; night?: number };
-export type TicketRow = { ticket_no: number; name: string; email: string; phone: string | null; code: string; checked_in_at: string | null; checked_in_night2_at: string | null };
+export type TicketRow = { ticket_no: number; name: string; email: string; phone: string | null; code: string; city?: string | null; adults?: number; children?: number; checked_in_at: string | null; checked_in_night2_at: string | null };
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
@@ -32,8 +32,14 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 }
 
 export const getTicketCount = (slug: string) => rpc<TicketCount>('event_ticket_count', { p_slug: slug });
-export const claimTicket = (slug: string, name: string, email: string, phone: string) =>
-  rpc<Ticket | { error: string }>('claim_event_ticket', { p_slug: slug, p_name: name, p_email: email, p_phone: phone });
+export type Party = { city: string; adults: number; children: number };
+export const claimTicket = (slug: string, name: string, email: string, phone: string, party: Party = { city: '', adults: 1, children: 0 }) =>
+  rpc<Ticket | { error: string }>('claim_event_ticket', { p_slug: slug, p_name: name, p_email: email, p_phone: phone, p_city: party.city, p_adults: party.adults, p_children: party.children });
+/** "2 adults · 1 child" */
+export const partyLabel = (t: { adults?: number; children?: number }) => {
+  const a = t.adults ?? 1, c = t.children ?? 0;
+  return `${a} adult${a === 1 ? '' : 's'}${c ? ` · ${c} child${c === 1 ? '' : 'ren'}` : ''}`;
+};
 export const getTicket = (code: string) => rpc<TicketDetail | null>('get_event_ticket', { p_code: code });
 export const findTicket = (slug: string, email: string) => rpc<Ticket | null>('find_event_ticket', { p_slug: slug, p_email: email });
 export const checkInTicket = (code: string, pin: string, night: 1 | 2) => rpc<CheckIn>('check_in_event_ticket', { p_code: code, p_pin: pin, p_night: night });
