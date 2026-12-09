@@ -7,3 +7,9 @@ again keeps the ticket and fills in blanks. find/get/list_event_tickets all retu
 fields. Website form requires city and has adult/child pickers; ticket page + saved picture
 show "2 adults · 1 child · from City"; door list has From/Party columns. Verify: claim on
 the site with city + 2 adults → ticket shows the party line → door list shows city.
+
+## Crossover celebrant flyers (2026-12-08)
+- Templates: public/images/events/crossover/templates/person.webp and roster.webp. Finished flyers: public/images/events/crossover/celebrants/<slug>.jpg and celebrants-list.jpg.
+- How they are made: Codex CLI image edit (`codex exec -i person.webp -o out.txt "<prompt>"`; put `-o` after `-i` or the prompt is eaten as an image path), then `scripts/crossover-flyer-fix-qr.py <in> <qr.png> <out>` pastes a REAL QR (node qrcode lib, link https://overcomersglobalnetwork.com/events/crossover/) over the AI-drawn fake one. Never ship a flyer without the QR fix.
+- Posted 2026-12-08 as Joshua in the app rooms "Overcomers Global Network" and "Crossover Congratulations" (image attachments in chat-attachments bucket) and as a 10-photo Facebook post on Joshua Grace Matthews.
+- New registrant → make a person flyer, add to Facebook/TikTok/rooms. Re-make the list flyer when the roster changes.
