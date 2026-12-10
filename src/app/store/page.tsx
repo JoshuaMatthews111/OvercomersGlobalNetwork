@@ -201,6 +201,10 @@ export default function StorePage() {
               <BookOpen className="w-4 h-4 inline mr-2" />
               Books ({books.length})
             </button>
+            <Link href="/store/shirts" className="px-6 py-4 font-semibold text-sm border-b-2 border-transparent text-gray-500 hover:text-gray-700 transition-all">
+              <Package className="w-4 h-4 inline mr-2" />
+              Crossover Shirts
+            </Link>
             <button
               onClick={() => setActiveTab('guides')}
               className={`px-6 py-4 font-semibold text-sm transition-all ${

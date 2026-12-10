@@ -9,6 +9,7 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { CROSSOVER, getTicket, partyLabel, ticketQrUrl, type TicketDetail } from '@/lib/event-tickets';
 import { Calendar, Clock, Download, MapPin, Share2 } from 'lucide-react';
+import { ShirtOfferCard } from '@/components/CrossoverShirts';
 
 export default function TicketPage() {
   return <Suspense fallback={null}><TicketInner /></Suspense>;
@@ -72,7 +73,7 @@ function TicketInner() {
     <main className="min-h-screen bg-gray-950 text-white">
       <Navigation />
       <section className="pt-28 pb-20">
-        <div className="container mx-auto px-4 max-w-lg">
+        <div className="container mx-auto px-4 max-w-3xl">
           {ticket === undefined ? <p className="text-center text-gray-300">Loading your ticket…</p> : null}
           {ticket === null ? (
             <div className="rounded-2xl bg-white text-gray-950 p-8 text-center">
@@ -82,7 +83,7 @@ function TicketInner() {
             </div>
           ) : null}
           {ticket ? (
-            <div className="rounded-3xl bg-white text-gray-950 overflow-hidden shadow-2xl">
+            <div className="rounded-3xl bg-white text-gray-950 overflow-hidden shadow-2xl max-w-lg mx-auto">
               <div className="bg-gradient-to-r from-amber-500 to-yellow-600 p-5 text-gray-950 flex items-center gap-4">
                 <Image src="/images/ogn-logo-transparent.png" alt="Overcomers Global Network" width={56} height={56} />
                 <div>
@@ -120,6 +121,12 @@ function TicketInner() {
                 <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-amber-600" /> {CROSSOVER.time}</p>
                 <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-600" /> {CROSSOVER.location}</p>
               </div>
+            </div>
+          ) : null}
+          {ticket ? (
+            <div className="mt-10">
+              <p className="text-center text-amber-300 font-semibold uppercase tracking-widest text-sm mb-4">One more thing · your event shirt</p>
+              <ShirtOfferCard dark />
             </div>
           ) : null}
         </div>

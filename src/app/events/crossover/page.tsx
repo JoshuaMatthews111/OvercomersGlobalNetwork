@@ -7,6 +7,7 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { CROSSOVER, claimTicket, findTicket, getTicketCount, type TicketCount } from '@/lib/event-tickets';
 import { ArrowRight, Calendar, Clock, Loader2, MapPin, Ticket, Users } from 'lucide-react';
+import { ShirtOfferCard } from '@/components/CrossoverShirts';
 
 const fieldClass = 'w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-gray-950 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15';
 
@@ -133,6 +134,12 @@ export default function CrossoverPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="shirts" className="py-14 bg-gray-50">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <ShirtOfferCard />
         </div>
       </section>
 
