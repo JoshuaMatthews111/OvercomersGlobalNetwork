@@ -1,12 +1,19 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { ShoppingBag, Phone } from 'lucide-react';
 
-/** One place for the Crossover shirt store facts. The Stripe link lets people pick
- *  how many of each size; design, color and size are typed in at checkout. */
+/** One place for the Crossover shirt store facts.
+ *  Buying happens in the cart on /store/shirts (ShirtCart.tsx) -> edge function shirt-checkout -> Stripe.
+ *  buyUrl is the OLD all-in-one Stripe link; kept working on Stripe's side but no longer linked from the site. */
 export const SHIRT_STORE = {
   buyUrl: 'https://buy.stripe.com/7sYbJ2d0e9Xz9g5bg5co00f',
+  colors: ['White', 'Black', 'Pink'] as const,
+  sizes: [
+    ['Kids Small', 20], ['Adult S', 30], ['Adult M', 30], ['Adult L', 30], ['Adult XL', 30],
+    ['2X', 35], ['3X', 35], ['4X', 35], ['5X', 35],
+  ] as [string, number][],
   phone: '(443) 254-0757',
   flyer: '/images/events/crossover/shirts/shirt-collection-flyer.jpg',
   flyerPink: '/images/events/crossover/shirts/shirt-collection-flyer-pink.jpg',
@@ -22,12 +29,13 @@ export const SHIRT_STORE = {
   ],
 };
 
+/** Sends people to the shirt shop, where they pick design, color and size and add to cart. */
 export function BuyShirtButton({ className = '' }: { className?: string }) {
   return (
-    <a href={SHIRT_STORE.buyUrl} target="_blank" rel="noopener noreferrer"
+    <Link href="/store/shirts#shop"
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-6 py-3 font-bold text-gray-950 transition-all ${className}`}>
       <ShoppingBag className="h-5 w-5" /> Buy your shirt
-    </a>
+    </Link>
   );
 }
 

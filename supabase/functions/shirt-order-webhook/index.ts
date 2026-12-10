@@ -1,5 +1,5 @@
 // shirt-order-webhook
-// Stripe calls this when a Crossover shirt payment link is paid.
+// Stripe calls this when a Crossover shirt order is paid (old payment link OR the website cart).
 // We never trust the webhook body. We take only the session id from it,
 // ask Stripe directly for that session, and act only on what Stripe returns.
 // Then: save the order in shirt_orders and post a note in the Crossover room.
@@ -43,7 +43,8 @@ Deno.serve(async (req) => {
   if (!r.ok) return json({ error: 'stripe lookup failed' }, 502);
   const s = await r.json();
   if (s.payment_status !== 'paid') return json({ ok: true, skipped: 'unpaid' });
-  if (s.payment_link !== PAYMENT_LINK) return json({ ok: true, skipped: 'other link' });
+  // Two ways in: the old payment link, or the website cart (shirt-checkout sets metadata.source).
+  if (s.payment_link !== PAYMENT_LINK && s.metadata?.source !== 'ogn-shirt-cart') return json({ ok: true, skipped: 'other link' });
 
   const name = s.customer_details?.name ?? 'Someone';
   const email = s.customer_details?.email ?? null;

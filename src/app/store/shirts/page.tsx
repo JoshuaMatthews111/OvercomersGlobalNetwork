@@ -4,11 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { BuyShirtButton, SHIRT_STORE } from '@/components/CrossoverShirts';
+import { SHIRT_STORE } from '@/components/CrossoverShirts';
+import { ShirtCartProvider, ShirtPicker, ShirtCartDrawer, OrderThanks } from '@/components/ShirtCart';
 import { ArrowRight, Phone } from 'lucide-react';
 
 export default function ShirtStorePage() {
   return (
+    <ShirtCartProvider>
     <main className="min-h-screen bg-white">
       <Navigation />
       <section className="pt-32 pb-14 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
@@ -16,13 +18,14 @@ export default function ShirtStorePage() {
           <span className="text-amber-400 font-semibold text-sm tracking-wider uppercase">OGN Store · Crossover to 2027</span>
           <h1 className="text-4xl md:text-5xl font-bold mt-3 mb-5">Special Event <span className="gold-shimmer">Shirts</span></h1>
           <p className="text-lg text-gray-300 mb-7">Three designs. White, black or pink. Everyone will wear these shirts the nights of December 30th and 31st.</p>
-          <BuyShirtButton className="text-lg px-8 py-4" />
-          <p className="mt-4 text-sm text-gray-400">Pick how many of each size at checkout. Type your design, color and size there too.</p>
+          <a href="#shop" className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-8 py-4 text-lg font-bold text-gray-950">Shop the shirts</a>
+          <p className="mt-4 text-sm text-gray-400">Pick your design, color and size. Add as many as you want to your cart, then check out.</p>
         </div>
       </section>
 
       <section className="py-14">
         <div className="container mx-auto px-4 max-w-6xl">
+          <OrderThanks />
           <div className="grid grid-cols-3 gap-3 md:gap-5 mb-12">
             {SHIRT_STORE.prices.map(([who, price]) => (
               <div key={who} className="rounded-2xl border border-gray-100 bg-gray-50 p-5 text-center">
@@ -37,26 +40,17 @@ export default function ShirtStorePage() {
             <div>
               <p className="text-pink-600 font-semibold uppercase tracking-widest text-sm mb-2">For the girls</p>
               <h2 className="text-3xl font-extrabold text-gray-950 mb-3">Now in pink</h2>
-              <p className="text-gray-600 mb-5">All three designs now come in soft pink too. At checkout, type "Pink" with your design and size.</p>
-              <BuyShirtButton />
+              <p className="text-gray-600 mb-5">All three designs now come in soft pink too. Just tap the pink color on any shirt below.</p>
+              <a href="#shop" className="inline-flex items-center justify-center gap-2 rounded-xl bg-pink-500 hover:bg-pink-600 px-6 py-3 font-bold text-white">Shop pink shirts</a>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {SHIRT_STORE.designs.map((d) => (
-              <article key={d.slug} className="rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
-                <div className="grid grid-cols-3">
-                  <div className="relative aspect-square bg-gray-100"><Image src={`/images/events/crossover/shirts/${d.slug}-original.jpg`} alt={`${d.title} – white`} fill sizes="25vw" className="object-cover" /></div>
-                  <div className="relative aspect-square bg-gray-900"><Image src={`/images/events/crossover/shirts/${d.slug}-black.jpg`} alt={`${d.title} – black`} fill sizes="25vw" className="object-cover" /></div>
-                  <div className="relative aspect-square bg-pink-100"><Image src={`/images/events/crossover/shirts/${d.slug}-pink.jpg`} alt={`${d.title} – pink`} fill sizes="25vw" className="object-cover" /></div>
-                </div>
-                <div className="p-5">
-                  <h2 className="font-bold text-lg text-gray-950">{d.title}</h2>
-                  <p className="text-sm text-gray-500 mb-4">{d.verse} · White, Black or Pink</p>
-                  <BuyShirtButton className="w-full" />
-                </div>
-              </article>
-            ))}
+          <div id="shop" className="scroll-mt-28 mb-12">
+            <h2 className="text-3xl font-extrabold text-gray-950 mb-2">Pick your shirts</h2>
+            <p className="text-gray-600 mb-6">Choose a color and a size, then tap Add to cart. Each shirt in your cart keeps its own design, color and size.</p>
+            <div className="grid md:grid-cols-3 gap-6">
+              {SHIRT_STORE.designs.map((d) => <ShirtPicker key={d.slug} design={d} />)}
+            </div>
           </div>
 
           <div className="rounded-3xl bg-gray-950 text-white p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
@@ -70,6 +64,8 @@ export default function ShirtStorePage() {
         </div>
       </section>
       <Footer />
+      <ShirtCartDrawer />
     </main>
+    </ShirtCartProvider>
   );
 }
