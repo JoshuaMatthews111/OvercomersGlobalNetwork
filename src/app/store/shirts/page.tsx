@@ -15,7 +15,7 @@ export default function ShirtStorePage() {
         <div className="container mx-auto px-4 text-center max-w-3xl">
           <span className="text-amber-400 font-semibold text-sm tracking-wider uppercase">OGN Store · Crossover to 2027</span>
           <h1 className="text-4xl md:text-5xl font-bold mt-3 mb-5">Special Event <span className="gold-shimmer">Shirts</span></h1>
-          <p className="text-lg text-gray-300 mb-7">Three designs. White or black. Everyone will wear these shirts the nights of December 30th and 31st.</p>
+          <p className="text-lg text-gray-300 mb-7">Three designs. White, black or pink. Everyone will wear these shirts the nights of December 30th and 31st.</p>
           <BuyShirtButton className="text-lg px-8 py-4" />
           <p className="mt-4 text-sm text-gray-400">Pick how many of each size at checkout. Type your design, color and size there too.</p>
         </div>
@@ -32,16 +32,27 @@ export default function ShirtStorePage() {
             ))}
           </div>
 
+          <div className="grid md:grid-cols-[1fr_1.2fr] gap-6 mb-12 items-center">
+            <div className="relative aspect-[1086/1448] rounded-3xl overflow-hidden shadow-lg"><Image src={SHIRT_STORE.flyerPink} alt="Crossover to 2027 shirts, now in pink, for the girls" fill sizes="(min-width: 768px) 40vw, 92vw" className="object-cover" /></div>
+            <div>
+              <p className="text-pink-600 font-semibold uppercase tracking-widest text-sm mb-2">For the girls</p>
+              <h2 className="text-3xl font-extrabold text-gray-950 mb-3">Now in pink</h2>
+              <p className="text-gray-600 mb-5">All three designs now come in soft pink too. At checkout, type "Pink" with your design and size.</p>
+              <BuyShirtButton />
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             {SHIRT_STORE.designs.map((d) => (
               <article key={d.slug} className="rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
-                <div className="grid grid-cols-2">
+                <div className="grid grid-cols-3">
                   <div className="relative aspect-square bg-gray-100"><Image src={`/images/events/crossover/shirts/${d.slug}-original.jpg`} alt={`${d.title} – white`} fill sizes="25vw" className="object-cover" /></div>
                   <div className="relative aspect-square bg-gray-900"><Image src={`/images/events/crossover/shirts/${d.slug}-black.jpg`} alt={`${d.title} – black`} fill sizes="25vw" className="object-cover" /></div>
+                  <div className="relative aspect-square bg-pink-100"><Image src={`/images/events/crossover/shirts/${d.slug}-pink.jpg`} alt={`${d.title} – pink`} fill sizes="25vw" className="object-cover" /></div>
                 </div>
                 <div className="p-5">
                   <h2 className="font-bold text-lg text-gray-950">{d.title}</h2>
-                  <p className="text-sm text-gray-500 mb-4">{d.verse} · White or Black</p>
+                  <p className="text-sm text-gray-500 mb-4">{d.verse} · White, Black or Pink</p>
                   <BuyShirtButton className="w-full" />
                 </div>
               </article>

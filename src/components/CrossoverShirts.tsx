@@ -9,6 +9,7 @@ export const SHIRT_STORE = {
   buyUrl: 'https://buy.stripe.com/7sYbJ2d0e9Xz9g5bg5co00f',
   phone: '(443) 254-0757',
   flyer: '/images/events/crossover/shirts/shirt-collection-flyer.jpg',
+  flyerPink: '/images/events/crossover/shirts/shirt-collection-flyer-pink.jpg',
   prices: [
     ['Kids (Small)', '$20'],
     ['Adults (up to XL)', '$30'],
@@ -42,7 +43,7 @@ export function ShirtOfferCard({ dark = false }: { dark?: boolean }) {
           <p className="text-amber-500 font-semibold uppercase tracking-widest text-sm mb-2">Special event shirts</p>
           <h3 className="text-2xl md:text-3xl font-extrabold leading-tight mb-3">Get your Crossover to 2027 shirt</h3>
           <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} mb-4`}>
-            Everyone will wear these shirts the nights of December 30th and 31st. Three designs, in white or black.
+            Everyone will wear these shirts the nights of December 30th and 31st. Three designs, in white, black or pink.
           </p>
           <ul className="grid grid-cols-3 gap-2 mb-5">
             {SHIRT_STORE.prices.map(([who, price]) => (
