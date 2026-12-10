@@ -4,7 +4,21 @@
 // ask Stripe directly for that session, and act only on what Stripe returns.
 // Then: save the order in shirt_orders and post a note in the Crossover room.
 // Secrets: STRIPE_SECRET_KEY (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY injected)
+// Optional mail secrets: SMTP_USER, SMTP_PASS (Zoho app password), SMTP_HOST, ORDER_EMAIL_TO.
+// If SMTP_USER/SMTP_PASS are missing, no email is sent and nothing else breaks.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import nodemailer from 'npm:nodemailer@6';
+
+const ORDER_EMAIL_TO = Deno.env.get('ORDER_EMAIL_TO') || 'ognmedia2024@gmail.com';
+
+async function sendMail(to: string, subject: string, text: string) {
+  const user = Deno.env.get('SMTP_USER'); const pass = Deno.env.get('SMTP_PASS');
+  if (!user || !pass || !to) return;
+  try {
+    const t = nodemailer.createTransport({ host: Deno.env.get('SMTP_HOST') || 'smtp.zoho.com', port: 465, secure: true, auth: { user, pass } });
+    await t.sendMail({ from: `"Overcomers Global Network" <${user}>`, to, subject, text });
+  } catch (e) { console.error('mail failed', String(e)); }
+}
 
 const PAYMENT_LINK = 'plink_1UkwDFJxIpzb2nsmA57BGTcw';
 const JOSHUA = 'c0a99901-d555-4fe1-99b9-a60d4352d127';
@@ -52,5 +66,12 @@ Deno.serve(async (req) => {
     (details ? `\nDetails: ${details}` : '') + (phone ? `\nPhone: ${phone}` : '') +
     `\nPick up on Dec 27 or at the event.`;
   await sb.from('chat_messages').insert({ channel_id: CROSSOVER_ROOM, user_id: JOSHUA, body });
+
+  const money = `$${(total / 100).toFixed(2)}`;
+  const pickup = 'Pick up your shirt on December 27 or at the Crossover Service on December 30 and 31, 7519 Mentor Ave Suite A106, Mentor, Ohio. To arrange pickup, call or text (443) 254-0757.';
+  await sendMail(ORDER_EMAIL_TO, `Shirt order: ${name} (${money})`,
+    ['New Crossover shirt order.', '', `Name: ${name}`, `Email: ${email || '-'}`, `Phone: ${phone || '-'}`, lines, `Total: ${money}`, `Details: ${details || '-'}`, `Stripe session: ${s.id}`].join('\n'));
+  if (email) await sendMail(email, 'Your Crossover to 2027 shirt order',
+    [`Thank you, ${name}!`, '', 'We got your shirt order:', lines, `Total: ${money}`, details ? `Your sizes/colors: ${details}` : '', '', pickup, '', 'Everyone will wear these shirts the nights of December 30 and 31.', '', 'Overcomers Global Network'].join('\n'));
   return json({ ok: true, order: ins?.id });
 });
